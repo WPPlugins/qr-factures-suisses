@@ -2,7 +2,7 @@
 /**
  * Plugin Name: QR-factures suisses par Algoria
  * Description: Saisissez vos prestations et créez des factures PDF personnalisées avec une section de paiement suisse.
- * Version: 1.7.1
+ * Version: 1.7.2
  * Requires at least: 6.4
  * Requires PHP: 8.2
  * Author: Algoria
@@ -44,20 +44,20 @@ add_action('admin_menu', function () {
 });
 add_action('admin_enqueue_scripts', function ($hook) {
     if ($hook !== 'toplevel_page_algoria-factures') return;
-    wp_enqueue_style('algoria-qr',plugins_url('assets/admin.css',__FILE__),[],'1.7.1');
-    wp_enqueue_script('algoria-qr',plugins_url('assets/admin.js',__FILE__),[],'1.7.1',true);
+    wp_enqueue_style('algoria-qr',plugins_url('assets/admin.css',__FILE__),[],'1.7.2');
+    wp_enqueue_script('algoria-qr',plugins_url('assets/admin.js',__FILE__),[],'1.7.2',true);
     $tab=sanitize_key(wp_unslash($_GET['tab'] ?? ''));
     if ($tab === 'modele') {
-        wp_enqueue_script('algoria-qr-logo',plugins_url('assets/logo.js',__FILE__),[],'1.7.1',true);
+        wp_enqueue_script('algoria-qr-logo',plugins_url('assets/logo.js',__FILE__),[],'1.7.2',true);
     }
     if (in_array($tab,['','nouvelle','modele','factures'],true)) {
-        wp_enqueue_script('algoria-qr-gallery',plugins_url('assets/gallery.js',__FILE__),[],'1.7.1',true);
+        wp_enqueue_script('algoria-qr-gallery',plugins_url('assets/gallery.js',__FILE__),[],'1.7.2',true);
     }
     if (in_array($tab,['','nouvelle','factures'],true)) {
-        wp_enqueue_script('algoria-qr-viewer',plugins_url('assets/invoice-view.js',__FILE__),[],'1.7.1',true);
+        wp_enqueue_script('algoria-qr-viewer',plugins_url('assets/invoice-view.js',__FILE__),[],'1.7.2',true);
     }
     if ($tab === '' || $tab === 'nouvelle') {
-        wp_enqueue_script('algoria-qr-clients',plugins_url('assets/clients.js',__FILE__),[],'1.7.1',true);
+        wp_enqueue_script('algoria-qr-clients',plugins_url('assets/clients.js',__FILE__),[],'1.7.2',true);
     }
 });
 

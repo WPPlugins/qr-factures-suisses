@@ -51,6 +51,11 @@
 .q-plus-tag{font-size:.85em;font-weight:700}
 .q-star{color:#976800}.q-plus-offer,.q-import-auto{max-width:650px}
 .q-plus-price strong{font-size:1.65em}
+.q-plus-steps{list-style:none;counter-reset:plus;margin:20px 0}
+.q-plus-steps li{position:relative;counter-increment:plus;padding:18px 0 18px 42px;border-top:1px solid var(--line);margin:0}
+.q-plus-steps li:before{content:counter(plus);position:absolute;left:0;top:15px;background:#e4f2eb;color:#174c3d;font-weight:700;text-align:center;border-radius:50%;width:29px;line-height:29px}
+.q-plus-steps li p{margin:5px 0 10px}
+.q-plus-steps .button,.q-plus-offer .button{white-space:normal;height:auto;max-width:100%}
 .q-file-button{position:relative;padding:9px 15px;background:#205d4b;color:white;border-radius:4px;font-weight:600;cursor:pointer}
 .q-file-button:focus-within{outline:2px solid #155baf;outline-offset:3px}
 .q-file-button input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}

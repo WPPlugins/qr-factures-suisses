@@ -73,9 +73,38 @@ if (has_action('algoria_qr_model_editor')) {
     do_action('algoria_qr_model_editor',compact('style','editing','creating','selected','models','form','field'));
 } else { ?>
 <p><a href="<?php echo esc_url(url('modele')); ?>">← Tous les modèles</a></p>
-<h2>Créer un modèle avec ma facture</h2>
-<p>Le module complémentaire QR-factures Plus reprend la présentation de ton PDF.</p>
-<p>Si tu disposes du ZIP de QR-factures Plus, installe-le dans <strong>Extensions → Ajouter une extension → Téléverser une extension</strong>, puis active-le.</p>
+<section class="q-form q-plus-offer">
+<h2><span class="q-star" aria-hidden="true">★</span> Créer un modèle avec ma facture</h2>
+<p>QR-factures Plus reprend la présentation de ton PDF. Une fois le modèle créé, tu peux le réutiliser pour d’autres clients.</p>
+<p class="q-plus-price"><strong>19 CHF</strong> / mois pour ce site</p>
+<p>Le paiement se fait sur Stripe après l’installation. L’abonnement se renouvelle chaque mois. Tu peux le résilier pour la fin de la période payée.</p>
+<?php
+$plus_file='qr-factures-suisses-plus/qr-factures-suisses-plus.php';
+$plus_ready=file_exists(WP_PLUGIN_DIR.'/'.$plus_file);
+$plus_allowed=version_compare(get_bloginfo('version'),'6.5','>=') && wp_parse_url(home_url(),PHP_URL_SCHEME)==='https';
+if (!$plus_allowed): ?>
+<p class="notice notice-warning inline">Pour utiliser Plus, ton site doit être en HTTPS et utiliser WordPress 6.5 ou plus récent.</p>
+<?php endif; ?>
+<ol class="q-plus-steps">
+<?php if (!$plus_ready): ?>
+<li><strong>Récupère le module Plus</strong><p>Conserve le fichier ZIP fermé. Le téléchargement est gratuit.</p>
+<a class="button button-primary" href="https://app-demo.ch/qr-factures-plus/" target="_blank" rel="noopener noreferrer">Obtenir QR-factures Plus ↗</a></li>
+<li><strong>Installe le ZIP dans WordPress</strong>
+<?php if (current_user_can('upload_plugins')): ?>
+<p>Choisis le ZIP, clique sur « Installer maintenant », puis sur « Activer l’extension ».</p>
+<a class="button" href="<?php echo esc_url(self_admin_url('plugin-install.php?tab=upload')); ?>" target="_blank" rel="noopener">Téléverser le ZIP dans WordPress ↗</a>
+<?php else: ?><p>Demande à l’administrateur du site d’installer et d’activer le module.</p><?php endif; ?></li>
+<?php else: ?>
+<li><strong>Plus est déjà installé.</strong>
+<?php if (current_user_can('activate_plugins')): ?>
+<p>Active « QR-factures suisses Plus » dans tes extensions.</p><a class="button" target="_blank" rel="noopener" href="<?php echo esc_url(self_admin_url('plugins.php')); ?>">Ouvrir les extensions ↗</a>
+<?php else: ?><p>Demande son activation à l’administrateur du site.</p><?php endif; ?></li>
+<?php endif; ?>
+<li><strong>Abonne-toi sur ce site</strong><p>Après l’activation, reviens ici pour payer sur Stripe et ouvrir l’import de PDF.</p>
+<a class="button" href="<?php echo esc_url(url('modele',['importer'=>1])); ?>">J’ai activé Plus, continuer</a></li>
+</ol>
+<p class="q-help">Tu peux continuer à créer tes modèles manuellement et à générer tes QR-factures gratuitement.</p>
+</section>
 <?php }
 elseif(!$editing): ?>
 <div class="q-title-row q-library-head"><h2>Modèles de facture</h2><div class="q-model-actions"><a class="button q-plus-action" href="<?php echo esc_url(url('modele',['importer'=>1])); ?>"><span aria-hidden="true">★</span> Créer un modèle avec ma facture <span class="q-plus-tag">Plus</span></a> <a class="button button-primary" href="<?php echo esc_url(url('modele',['creer'=>1])); ?>">Créer un modèle</a></div></div>
