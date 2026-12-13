@@ -1,0 +1,15 @@
+{
+    "name": "algoria/qr-factures-suisses",
+    "description": "Facturation suisse en français pour WordPress",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-gd": "*",
+        "ext-iconv": "*",
+        "ext-mbstring": "*",
+        "sprain/swiss-qr-bill": "^5.5",
+        "fpdf/fpdf": "^1.85"
+    },
+    "config": {"platform": {"php": "8.2.29"}, "sort-packages": true}
+}
